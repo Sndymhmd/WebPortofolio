@@ -1431,24 +1431,75 @@ section[id] {
 
 .lb-full-caption {
   font-size: 0.86rem;
-  color: var(--text);
+  color: #f1f5f9;
   font-weight: 600;
 }
 
 @media (max-width: 760px) {
+  .media-lightbox,
+  .media-lightbox.has-preview {
+    width: calc(100vw - 20px);
+    max-height: 90dvh;
+  }
+
+  .media-lightbox .modal-card {
+    max-height: 90dvh;
+    padding: 16px;
+    gap: 12px;
+  }
+
   .lb-layout.is-split {
     grid-template-columns: 1fr;
     overflow-y: auto;
+    gap: 14px;
+  }
+
+  .lb-full {
+    padding: 10px;
+  }
+
+  .lb-full img,
+  .lb-full video {
+    max-height: 44dvh;
   }
 
   .lb-layout.is-split .lb-stage {
     border-left: none;
     border-top: 1px solid var(--border);
-    padding-left: 8px;
+    padding-left: 4px;
     padding-top: 14px;
+    overflow-y: visible;
   }
 
   .lb-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 4px;
+  }
+
+  .lb-polaroid,
+  .lb-polaroid:nth-child(even) {
+    transform: none;
+    padding: 8px 8px 10px;
+  }
+
+  .lb-polaroid-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .lb-view-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .lb-stage,
+  .lb-layout.is-split .lb-stage,
+  .lb-stage.is-single,
+  .lb-layout.is-split .lb-stage.is-single {
     grid-template-columns: 1fr;
   }
 }
@@ -2320,6 +2371,10 @@ section[id] {
     height: 80px;
   }
 
+  .hero h1 {
+    font-size: 1.85rem;
+  }
+
   .hero-stats {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -2329,6 +2384,40 @@ section[id] {
   .hero-cta .btn,
   .contact-actions .btn {
     width: 100%;
+  }
+
+  .showcase-card {
+    overflow: hidden;
+    padding: 16px 8px;
+  }
+
+  .polaroid-deck {
+    width: min(250px, 76vw);
+    height: 220px;
+  }
+
+  .project-modal,
+  .project-modal.is-theater {
+    width: calc(100vw - 20px);
+    max-height: 90dvh;
+  }
+
+  .modal-card {
+    padding: 16px;
+    gap: 14px;
+    max-height: 90dvh;
+  }
+
+  .modal-head {
+    flex-wrap: wrap;
+  }
+
+  .modal-head h3 {
+    font-size: 1.12rem;
+  }
+
+  .theater-screen video {
+    max-height: 38dvh;
   }
 
   .timeline-item {
@@ -2347,6 +2436,10 @@ section[id] {
 
   .chat-form .btn {
     width: 100%;
+  }
+
+  .site-footer {
+    padding-bottom: 112px;
   }
 
   .mascot-trigger {

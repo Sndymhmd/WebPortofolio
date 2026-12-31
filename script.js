@@ -439,6 +439,9 @@
     cap.className = "lb-full-caption";
     cap.textContent = item.caption;
     lbFull.appendChild(cap);
+
+    const modalCard = lightbox?.querySelector(".modal-card");
+    if (modalCard) modalCard.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const openLightboxForCard = (card) => {

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandi Muhamad Iksan — Generative AI, Frontend Web &amp; Customer Service</title>
+  <meta name="description" content="Portofolio Sandi Muhamad Iksan — Generative AI Konten &amp; Bisnis, Frontend Web Developer, UI/UX Designer, dan Customer Service di Bandung.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sandi Muhamad Iksan — Generative AI, Frontend Web &amp; Customer Service">
+  <meta property="og:description" content="Portofolio Sandi Muhamad Iksan: Proyek UI/UX &amp; Frontend, Generative AI untuk konten &amp; bisnis, pengalaman lintas bidang, serta sertifikasi BNSP.">
+  <meta property="og:image" content="assets/profile.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0f17'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%2338bdf8'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <canvas id="bg-canvas"></canvas>
+    <span class="cursor-glow" id="cursor-glow"></span>
+  </div>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a href="#hero" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Sandi.</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#projects">Proyek</a></li>
+        <li><a href="#activity-gallery">Kegiatan</a></li>
+        <li><a href="#demo-chatbot">Demo FAQ</a></li>
+        <li><a href="#skills">Keahlian</a></li>
+        <li><a href="#career">Pengalaman</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Ganti tema gelap/terang" title="Ganti tema">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button type="button" id="menu-toggle" class="icon-btn mobile-only" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav-links">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="paint-drip-layer" aria-hidden="true">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none" class="paint-drip-svg">
+      <defs>
+        <linearGradient id="paint-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+          <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.26" />
+          <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.32" />
+        </linearGradient>
+      </defs>
+      <path id="paint-drip-path" fill="url(#paint-grad)" d="M0,0 L1440,0 L1440,2 L0,2 Z"></path>
+    </svg>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="hero container">
+      <div class="hero-content">
+        <div class="status-pill">
+          <span class="pulse" aria-hidden="true"></span>
+          <span>Generative AI Konten &amp; Bisnis &bull; Frontend Web &bull; Customer Service</span>
+        </div>
+
+        <h1>
+          Sandi Muhamad Iksan
+          <span class="hero-subtitle">Menggabungkan desain UI/UX, pengembangan web, dan Generative AI untuk konten &amp; bisnis.</span>
+        </h1>
+
+        <p class="hero-desc">
+          Lulusan SMK jurusan Rekayasa Perangkat Lunak (2025) dengan pengalaman magang Generative AI di Punya Skill Academy, pelatihan Smart IT Creative Skill di BBPVP Bandung, PKL sebagai Frontend Developer, serta pengalaman sebagai Customer Service Online.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+          <button type="button" id="download-cv" class="btn btn-secondary">Unduh CV</button>
+        </div>
+
+        <dl class="hero-stats">
+          <div>
+            <dt>Pengalaman</dt>
+            <dd>5 Peran Lintas Bidang</dd>
+          </div>
+          <div>
+            <dt>Fokus Utama</dt>
+            <dd>Gen AI &amp; Frontend</dd>
+          </div>
+          <div>
+            <dt>Domisili</dt>
+            <dd>Bandung, Jawa Barat</dd>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="lanyard-stage" aria-label="Kartu ID Lanyard interaktif">
+        <div class="lanyard-strap" id="lanyard-strap" aria-hidden="true">
+          <span class="strap-band"></span>
+        </div>
+
+        <div class="lanyard-rig" id="lanyard-rig">
+          <div class="strap-clip" aria-hidden="true"></div>
+
+          <div class="hero-card lanyard-card" id="lanyard-card" tabindex="0" role="region" aria-label="Kartu profil Sandi Muhamad Iksan (dapat digeser dengan kursor)">
+            <div class="lanyard-slot" aria-hidden="true"></div>
+            <div class="lanyard-top">
+              <span class="lanyard-org">PORTFOLIO ID</span>
+              <span class="lanyard-code">#2025-RPL</span>
+            </div>
+
+            <div class="lanyard-profile">
+              <div class="lanyard-photo-wrap">
+                <img src="assets/profile.jpg" alt="Foto profil Sandi Muhamad Iksan" class="lanyard-photo" draggable="false">
+              </div>
+              <div class="lanyard-identity">
+                <strong>Sandi Muhamad Iksan</strong>
+                <span class="lanyard-role">Gen AI &amp; Frontend Web</span>
+                <small>Soreang, Kab. Bandung</small>
+              </div>
+            </div>
+
+            <div class="skill-groups">
+              <div>
+                <h3>Core Stack</h3>
+                <div class="tags">
+                  <span>Generative AI</span>
+                  <span>Figma</span>
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                  <span>JavaScript</span>
+                  <span>Canva</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lanyard-footer">
+              <span>Tarik atau gerakkan kursor</span>
+              <span class="lanyard-dot" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Projects Section (Bagian Terpenting) -->
+    <section id="projects" class="section container reveal">
+      <div class="section-head">
+        <span class="eyebrow">Karya Pilihan</span>
+        <h2>Proyek Unggulan</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-thumb thumb-1" aria-hidden="true">
+            <div class="mock-window">
+              <span class="mock-dots"><i></i><i></i><i></i></span>
+              <span class="mock-line w-70"></span>
+              <span class="mock-line w-45"></span>
+            </div>
+            <span class="thumb-tag">UI &amp; Frontend</span>
+          </div>
+          <div class="project-body">
+            <h3>Website Antarmuka Instansi</h3>
+            <div class="case-block">
+              <div class="case-item">
+                <span class="case-label">Masalah</span>
+                <p>Desain Figma perlu diterjemahkan menjadi halaman web responsif yang konsisten di desktop dan mobile.</p>
+              </div>
+              <div class="case-item is-solution">
+                <span class="case-label">Solusi</span>
+                <p>Mengimplementasikan layout semantik, komponen interaktif, serta melakukan pengujian lintas browser di Dinas Bina Marga Prov. Jabar.</p>
+              </div>
+            </div>
+            <div class="tags">
+              <span>Figma</span>
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+            </div>
+            <div class="project-links">
+              <button type="button" class="link-btn project-detail-btn"
+                data-title="Website Antarmuka Instansi"
+                data-tag="UI & Frontend • Dinas Bina Marga Prov. Jabar"
+                data-problem="Desain Figma perlu diterjemahkan menjadi halaman web responsif yang konsisten di desktop dan mobile."
+                data-solution="Mengimplementasikan layout semantik, komponen interaktif, serta melakukan pengujian lintas browser di Dinas Bina Marga Prov. Jabar."
+                data-impact="Tampilan website berjalan optimal di berbagai ukuran layar dan selaras dengan fungsi sistem tim."
+                data-tools="Figma, HTML5, CSS3, JavaScript">Detail Proyek</button>
+              <button type="button" class="link-btn repo-link" data-project="Website Antarmuka Instansi">GitHub</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-thumb thumb-2 thumb-video" aria-hidden="true">
+            <video src="assets/ai-videos/promo.mp4" muted loop autoplay playsinline preload="metadata"></video>
+            <span class="thumb-tag">3 Video Generative AI</span>
+          </div>
+          <div class="project-body">
+            <h3>Produksi Video Promosi &amp; Edukasi AI</h3>
+            <div class="case-block">
+              <div class="case-item">
+                <span class="case-label">Masalah</span>
+                <p>Produksi video promosi dan konten edukasi bisnis biasanya membutuhkan waktu lama dan biaya produksi tinggi.</p>
+              </div>
+              <div class="case-item is-solution">
+                <span class="case-label">Solusi</span>
+                <p>Menghasilkan 3 video siap tayang (<em>FinalPromosi</em>, <em>BisnisKuPedia</em>, &amp; <em>PSA Company</em>) menggunakan workflow Generative AI.</p>
+              </div>
+            </div>
+            <div class="tags">
+              <span>Generative AI</span>
+              <span>Video Promosi</span>
+              <span>Storyboarding</span>
+            </div>
+            <div class="project-links">
+              <button type="button" class="link-btn project-detail-btn"
+                data-title="Produksi Video Promosi &amp; Edukasi AI"
+                data-tag="Generative AI Video • Punya Skill Academy &amp; Challenge"
+                data-problem="Produksi video promosi dan konten edukasi bisnis biasanya membutuhkan waktu lama dan biaya produksi tinggi."
+                data-solution="Menyusun prompt, skrip, dan alur visual menggunakan tools Generative AI untuk menghasilkan video promosi &amp; company profile."
+                data-impact="Berhasil memproduksi 3 video final: FinalPromosi, BisnisKuPedia BocorUangKecil, dan PSA Company Profile."
+                data-videos="assets/ai-videos/promo.mp4|Video Promosi (FinalPromosi),assets/ai-videos/bisniskupedia.mp4|BisnisKuPedia: Bocor Uang Kecil,assets/ai-videos/psa-company.mp4|PSA Company Profile (v9)"
+                data-tools="Generative AI, Video Editing, Prompt Engineering">Tonton 3 Video AI</button>
+              <a href="#activity-gallery" class="link-btn">Lihat Kegiatan</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-thumb thumb-3" aria-hidden="true">
+            <div class="mock-window">
+              <span class="mock-dots"><i></i><i></i><i></i></span>
+              <span class="mock-line w-50"></span>
+              <span class="mock-line w-70"></span>
+            </div>
+            <span class="thumb-tag">Web &amp; Service</span>
+          </div>
+          <div class="project-body">
+            <h3>Asisten FAQ Pelanggan Interaktif</h3>
+            <div class="case-block">
+              <div class="case-item">
+                <span class="case-label">Masalah</span>
+                <p>Pengunjung sering menanyakan hal berulang terkait layanan, pengalaman, dan cara menghubungi secara cepat.</p>
+              </div>
+              <div class="case-item is-solution">
+                <span class="case-label">Solusi</span>
+                <p>Membangun widget chatbot FAQ ringan dengan tombol pertanyaan cepat dan respons otomatis berbasis kata kunci.</p>
+              </div>
+            </div>
+            <div class="tags">
+              <span>JavaScript</span>
+              <span>UX Writing</span>
+              <span>Customer Service</span>
+            </div>
+            <div class="project-links">
+              <button type="button" class="link-btn project-detail-btn"
+                data-title="Asisten FAQ Pelanggan Interaktif"
+                data-tag="Web & Customer Service • Demo Portofolio"
+                data-problem="Pengunjung sering menanyakan hal berulang terkait layanan, pengalaman, dan cara menghubungi secara cepat."
+                data-solution="Membangun widget chatbot FAQ ringan dengan tombol pertanyaan cepat dan respons otomatis berbasis kata kunci."
+                data-impact="Pengunjung bisa langsung mendapatkan jawaban instan sebelum menghubungi lewat WhatsApp atau Email."
+                data-tools="JavaScript, UX Writing, Customer Service">Detail Proyek</button>
+              <a href="#demo-chatbot" class="link-btn">Coba Demo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Activity & Work Gallery (Polaroid Stack & Archive Folders) -->
+    <section id="activity-gallery" class="section container reveal">
+      <div class="section-head">
+        <span class="eyebrow">Dokumentasi</span>
+        <h2>Galeri Kegiatan &amp; Pengalaman Kerja</h2>
+      </div>
+
+      <div class="showcase-gallery">
+        <!-- Tumpukan Polaroid 1: PKL Frontend -->
+        <article class="showcase-card polaroid-stack gallery-card" tabindex="0" role="button" aria-label="Buka album PKL Frontend"
+          data-album="image:assets/kegiatan-pkl.jpg|Dokumentasi Tim PKL"
+          data-media-badge="Frontend &amp; UI/UX"
+          data-media-title="PKL Frontend, Dinas Bina Marga Prov. Jabar"
+          data-media-desc="Kolaborasi tim, perancangan antarmuka di Figma, hingga implementasi dan pengujian tampilan website.">
+          <div class="polaroid-deck">
+            <div class="polaroid-sheet sheet-back-l">
+              <img src="assets/kegiatan-pkl.jpg" alt="" loading="lazy" aria-hidden="true">
+            </div>
+            <div class="polaroid-sheet sheet-back-r">
+              <img src="assets/kegiatan-pkl.jpg" alt="" loading="lazy" aria-hidden="true">
+            </div>
+            <div class="polaroid-sheet sheet-front">
+              <div class="polaroid-frame">
+                <img src="assets/kegiatan-pkl.jpg" alt="Foto kegiatan PKL di Dinas Bina Marga Provinsi Jawa Barat" loading="lazy">
+              </div>
+              <span class="polaroid-caption">PKL Frontend</span>
+              <small class="polaroid-sub">Dinas Bina Marga Prov. Jabar</small>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tumpukan Polaroid 2: Fiyanza Wedding -->
+        <article class="showcase-card polaroid-stack gallery-card" tabindex="0" role="button" aria-label="Buka album Fiyanza Wedding Organizer (3 foto)"
+          data-album="image:assets/fiyanza/5.jpg|Koordinasi Tim WO,image:assets/fiyanza/6.jpg|Briefing &amp; Persiapan,image:assets/kegiatan-wo.jpg|Tim Fiyanza Wedding"
+          data-media-badge="Event &amp; Koordinasi"
+          data-media-title="Crew Wedding Organizer, Fiyanza Wedding"
+          data-media-desc="Koordinasi vendor, pengaturan rundown hari H, dan penanganan acara pernikahan berkapasitas 200–500 tamu.">
+          <div class="polaroid-deck">
+            <div class="polaroid-sheet sheet-back-l">
+              <img src="assets/fiyanza/6.jpg" alt="" loading="lazy" aria-hidden="true">
+            </div>
+            <div class="polaroid-sheet sheet-back-r">
+              <img src="assets/kegiatan-wo.jpg" alt="" loading="lazy" aria-hidden="true">
+            </div>
+            <div class="polaroid-sheet sheet-front">
+              <div class="polaroid-frame">
+                <img src="assets/fiyanza/5.jpg" alt="Foto tim Crew Wedding Organizer di Fiyanza Wedding" loading="lazy" class="photo-top">
+              </div>
+              <span class="polaroid-caption">Fiyanza Wedding</span>
+              <small class="polaroid-sub">3 Foto Event &amp; Koordinasi</small>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tumpukan Polaroid 3: Pelatihan BBPVP -->
+        <article class="showcase-card polaroid-stack gallery-card" tabindex="0" role="button" aria-label="Buka album Pelatihan BBPVP Bandung"
+          data-album="image:assets/bbpvp/1.jpg|Pelatihan BBPVP Bandung"
+          data-media-badge="Pelatihan Vokasi"
+          data-media-title="Smart IT Creative Skill, BBPVP Bandung"
+          data-media-desc="Pelatihan intensif pengoperasian tools Generative AI untuk konten digital dan bisnis di BBPVP Bandung.">
+          <div class="polaroid-deck">
+            <div class="polaroid-sheet sheet-back-l">
+              <img src="assets/bbpvp/1.jpg" alt="" loading="lazy" aria-hidden="true">
+            </div>
+            <div class="polaroid-sheet sheet-back-r">
+              <img src="assets/bbpvp/1.jpg" alt="" loading="lazy" aria-hidden="true">
+            </div>
+            <div class="polaroid-sheet sheet-front">
+              <div class="polaroid-frame">
+                <img src="assets/bbpvp/1.jpg" alt="Foto pelatihan Smart IT Creative Skill di BBPVP Bandung" loading="lazy">
+              </div>
+              <span class="polaroid-caption">Pelatihan BBPVP</span>
+              <small class="polaroid-sub">Smart IT Creative Skill</small>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tumpukan Polaroid 4: Punya Skill Academy -->
+        <article class="showcase-card polaroid-stack gallery-card" tabindex="0" role="button" aria-label="Buka album Magang Punya Skill Academy (1 Video dan 4 Foto)"
+          data-album="video:assets/kegiatan-ai.mp4|Presentasi &amp; Praktik,image:assets/psa/1.jpg|Kegiatan Tim,image:assets/psa/2.jpg|Dokumentasi Magang,image:assets/psa/3.jpg|Sesi Diskusi,image:assets/psa/4.jpg|Bersama Rekan Magang"
+          data-media-badge="Generative AI"
+          data-media-title="Magang Generative AI, Punya Skill Academy"
+          data-media-desc="Dokumentasi video dan foto kegiatan magang Generative AI Konten Digital & Bisnis di Punya Skill Academy.">
+          <div class="polaroid-deck">
+            <div class="polaroid-sheet sheet-back-l">
+              <img src="assets/psa/2.jpg" alt="" loading="lazy" aria-hidden="true">
+            </div>
+            <div class="polaroid-sheet sheet-back-r">
+              <img src="assets/psa/3.jpg" alt="" loading="lazy" aria-hidden="true">
+            </div>
+            <div class="polaroid-sheet sheet-front">
+              <div class="polaroid-frame">
+                <img src="assets/psa/1.jpg" alt="Foto kegiatan magang di Punya Skill Academy" loading="lazy">
+              </div>
+              <span class="polaroid-caption">Punya Skill Academy</span>
+              <small class="polaroid-sub">1 Video + 4 Foto Kegiatan</small>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Demo: Simple FAQ Chatbot -->
+    <section id="demo-chatbot" class="section container reveal">
+      <div class="section-head">
+        <span class="eyebrow">Demo Interaktif</span>
+        <h2>Asisten FAQ Virtual Sandi</h2>
+      </div>
+
+      <div class="chatbot-shell">
+        <div class="chatbot-info">
+          <h3>Simulasi Layanan Pelanggan &amp; AI</h3>
+          <p>Demo ini menunjukkan bagaimana logika web, struktur jawaban layanan pelanggan, dan pendekatan AI digabungkan untuk menjawab pertanyaan pengunjung secara instan.</p>
+          <div class="quick-prompts" aria-label="Pertanyaan cepat">
+            <button type="button" class="chip-btn" data-q="Keahlian utama Sandi apa saja?">Keahlian utama?</button>
+            <button type="button" class="chip-btn" data-q="Ceritakan pengalaman Generative AI Sandi">Pengalaman Gen AI?</button>
+            <button type="button" class="chip-btn" data-q="Sertifikasi BNSP apa yang dimiliki?">Sertifikasi BNSP?</button>
+            <button type="button" class="chip-btn" data-q="Bagaimana cara menghubungi atau pakai jasa Sandi?">Cara hubungi?</button>
+          </div>
+        </div>
+
+        <div class="chat-widget" role="region" aria-label="Jendela chat FAQ">
+          <div class="chat-header">
+            <span class="chat-status-dot" aria-hidden="true"></span>
+            <strong>Asisten FAQ Sandi</strong>
+            <small>Online</small>
+          </div>
+          <div class="chat-messages" id="chat-messages" aria-live="polite">
+            <div class="msg msg-bot">
+              Halo! Saya asisten FAQ Sandi. Silakan pilih pertanyaan cepat di samping atau ketik pertanyaan tentang keahlian, pengalaman, sertifikasi, atau kontak.
+            </div>
+          </div>
+          <form class="chat-form" id="chat-form">
+            <label for="chat-input" class="sr-only">Ketik pertanyaan</label>
+            <input type="text" id="chat-input" placeholder="Tulis pertanyaan (misal: sertifikasi, frontend, kontak)..." autocomplete="off">
+            <button type="submit" class="btn btn-primary">Kirim</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Grouped Like CV (No Percentage Bars) -->
+    <section id="skills" class="section container reveal">
+      <div class="section-head">
+        <span class="eyebrow">Kompetensi</span>
+        <h2>Keahlian &amp; Tools</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>Generative AI</h3>
+          <div class="tags">
+            <span>Tools Generative AI</span>
+            <span>Konten Digital</span>
+            <span>Prompting Bisnis</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Pengembangan Web</h3>
+          <div class="tags">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>Desain Responsif</span>
+            <span>Pengujian Tampilan</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Desain</h3>
+          <div class="tags">
+            <span>UI/UX</span>
+            <span>Figma</span>
+            <span>Canva</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Layanan Pelanggan</h3>
+          <div class="tags">
+            <span>Komunikasi</span>
+            <span>Penanganan Pertanyaan</span>
+            <span>Dokumentasi Data Pelanggan</span>
+          </div>
+        </div>
+
+        <div class="skill-card">
+          <h3>Lainnya</h3>
+          <div class="tags">
+            <span>Dasar Marketing</span>
+            <span>Microsoft Word</span>
+            <span>Microsoft Excel</span>
+            <span>PowerPoint</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career & Credentials Split Showcase -->
+    <section id="career" class="section container reveal">
+      <div class="section-head row-between">
+        <div>
+          <span class="eyebrow">Rekam Jejak &amp; Kredensial</span>
+          <h2>Pengalaman &amp; Sertifikasi</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter pengalaman berdasarkan bidang">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+            Semua <span class="count">5</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="tech" aria-pressed="false">
+            AI &amp; Tech <span class="count">2</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="service" aria-pressed="false">
+            Service &amp; Sales <span class="count">2</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="event" aria-pressed="false">
+            Event <span class="count">1</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="career-hub">
+        <div class="timeline" id="career-list">
+          <article class="timeline-item" data-category="tech">
+            <div class="timeline-head">
+              <span class="role-num">01</span>
+              <div class="timeline-title-wrap">
+                <div class="timeline-meta">
+                  <span class="badge badge-tech">Generative AI</span>
+                  <span class="period">Magang</span>
+                </div>
+                <h3>Magang Generative AI Konten Digital &amp; Bisnis</h3>
+                <p class="org">Punya Skill Academy</p>
+              </div>
+            </div>
+            <ul class="points">
+              <li>Mengoperasikan tools Generative AI untuk mendukung proses pembuatan konten digital.</li>
+              <li>Menerapkan pemanfaatan Generative AI untuk mendukung kebutuhan bisnis.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item" data-category="tech">
+            <div class="timeline-head">
+              <span class="role-num">02</span>
+              <div class="timeline-title-wrap">
+                <div class="timeline-meta">
+                  <span class="badge badge-tech">Frontend &amp; UI/UX</span>
+                  <span class="period">PKL</span>
+                </div>
+                <h3>PKL Frontend Developer</h3>
+                <p class="org">Dinas Bina Marga Provinsi Jawa Barat</p>
+              </div>
+            </div>
+            <ul class="points">
+              <li>Merancang antarmuka website yang responsif, menarik, dan mudah digunakan.</li>
+              <li>Mengimplementasikan desain Figma menjadi website interaktif serta menguji di berbagai browser.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item" data-category="service">
+            <div class="timeline-head">
+              <span class="role-num">03</span>
+              <div class="timeline-title-wrap">
+                <div class="timeline-meta">
+                  <span class="badge badge-service">Service &amp; Sales</span>
+                  <span class="period">Pengalaman Kerja</span>
+                </div>
+                <h3>Customer Service Online</h3>
+                <p class="org">Honda Bintang Motor Bandung</p>
+              </div>
+            </div>
+            <ul class="points">
+              <li>Menangani pertanyaan pelanggan online maupun offline secara cepat dan komunikatif.</li>
+              <li>Menjelaskan produk, promo, layanan, dan mendokumentasikan setiap interaksi pelanggan.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item" data-category="service">
+            <div class="timeline-head">
+              <span class="role-num">04</span>
+              <div class="timeline-title-wrap">
+                <div class="timeline-meta">
+                  <span class="badge badge-service">Service &amp; Sales</span>
+                  <span class="period">Pengalaman Kerja</span>
+                </div>
+                <h3>Staff Toko</h3>
+                <p class="org">Choorizu Cell</p>
+              </div>
+            </div>
+            <ul class="points">
+              <li>Merekomendasikan handphone sesuai kebutuhan serta menjelaskan spesifikasi dan keunggulannya.</li>
+              <li>Mengelola transaksi penjualan, data, stok barang, dan kerapian area counter.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item" data-category="event">
+            <div class="timeline-head">
+              <span class="role-num">05</span>
+              <div class="timeline-title-wrap">
+                <div class="timeline-meta">
+                  <span class="badge badge-event">Event &amp; Koordinasi</span>
+                  <span class="period">Pengalaman Kerja</span>
+                </div>
+                <h3>Crew Wedding Organizer</h3>
+                <p class="org">Fiyanza Wedding</p>
+              </div>
+            </div>
+            <ul class="points">
+              <li>Menangani acara pernikahan 200–500 tamu, menyusun rundown, dan mengoordinasi vendor.</li>
+              <li>Bertanggung jawab sebagai koordinator pada hari acara dan proses penyerahan seserahan.</li>
+            </ul>
+          </article>
+        </div>
+
+        <aside class="credentials-rail" aria-label="Pendidikan, Pelatihan, dan Sertifikasi">
+          <div class="cred-card">
+            <span class="cred-kicker">Pendidikan &amp; Pelatihan</span>
+            <div class="edu-stack">
+              <div class="edu-item">
+                <span class="edu-year">Juli 2022 – Juni 2025</span>
+                <strong>SMK Yadika Soreang</strong>
+                <p>Rekayasa Perangkat Lunak — Pengembangan website, UI/UX, logika pemrograman, dan pengujian sistem.</p>
+              </div>
+              <div class="edu-item">
+                <span class="edu-year">Pelatihan Vokasi</span>
+                <strong>BBPVP Bandung &mdash; Smart IT Creative Skill</strong>
+                <p>Pengoperasian tools Generative AI untuk konten digital dan bisnis.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cred-card cert-wall">
+            <span class="cred-kicker">Sertifikasi Resmi</span>
+            <div class="cert-badges">
+              <div class="cert-badge is-bnsp">
+                <div class="cert-top">
+                  <span class="cert-issuer">BNSP</span>
+                  <span class="cert-status is-active">Tersertifikasi</span>
+                </div>
+                <strong>Pengembangan Web Pratama</strong>
+                <small>Junior Web Developer</small>
+              </div>
+
+              <div class="cert-badge is-bnsp">
+                <div class="cert-top">
+                  <span class="cert-issuer">BNSP</span>
+                  <span class="cert-status is-pending">Proses Penerbitan</span>
+                </div>
+                <strong>Pengoperasian Tools Generative AI</strong>
+                <small>Konten Digital &amp; Bisnis</small>
+              </div>
+
+              <div class="cert-badge">
+                <div class="cert-top">
+                  <span class="cert-issuer">SPW</span>
+                  <span class="cert-status">Grade A</span>
+                </div>
+                <strong>General English Basic</strong>
+                <small>Sertifikasi Kompetensi Bahasa</small>
+              </div>
+
+              <div class="cert-badge">
+                <div class="cert-top">
+                  <span class="cert-issuer">SPW</span>
+                  <span class="cert-status">Grade B</span>
+                </div>
+                <strong>Microsoft Office Excel &amp; Word</strong>
+                <small>Administrasi &amp; Olah Data</small>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container reveal">
+      <div class="contact-box">
+        <div class="contact-info">
+          <span class="eyebrow">Kontak</span>
+          <h2>Mari terhubung untuk proyek atau peluang kerja</h2>
+          <p>Hubungi saya untuk kebutuhan Generative AI konten &amp; bisnis, pengembangan frontend, desain UI/UX, atau layanan pelanggan.</p>
+          <div class="contact-actions">
+            <a href="mailto:sandymuhamad559@gmail.com" class="btn btn-primary">Email: sandymuhamad559@gmail.com</a>
+            <button type="button" id="copy-email" class="btn btn-secondary">Salin Email</button>
+            <a href="https://wa.me/6282125663369?text=Halo%20Sandi%2C%20saya%20melihat%20portofolio%20Anda%20dan%20tertarik%20untuk%20berdiskusi." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WhatsApp Langsung</a>
+          </div>
+        </div>
+
+        <form class="wa-form" id="wa-order-form">
+          <h3>Pesan Jasa / Konsultasi via WhatsApp</h3>
+          <div class="form-field">
+            <label for="wa-name">Nama Anda</label>
+            <input type="text" id="wa-name" placeholder="Contoh: Budi / HRD PT Maju" required>
+          </div>
+          <div class="form-field">
+            <label for="wa-service">Layanan / Kebutuhan</label>
+            <select id="wa-service">
+              <option value="Generative AI Konten & Bisnis">Generative AI Konten &amp; Bisnis</option>
+              <option value="Pengembangan Web Frontend">Pengembangan Web Frontend</option>
+              <option value="Desain UI/UX Website">Desain UI/UX Website</option>
+              <option value="Layanan Pelanggan / Kerja Tim">Layanan Pelanggan / Kerja Tim</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="wa-notes">Detail Singkat</label>
+            <textarea id="wa-notes" rows="2" placeholder="Ceritakan singkat kebutuhan proyek atau posisi Anda..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Kirim ke WhatsApp (Gratis)</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="project-modal" class="project-modal" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modal-tag"></span>
+          <h3 id="modal-title"></h3>
+        </div>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Tutup detail proyek">&times;</button>
+      </div>
+      <div class="modal-body-grid" id="modal-body-grid">
+        <div class="modal-media" id="modal-media">
+          <span>Area preview gambar / video proyek (siap diisi aset nanti)</span>
+        </div>
+        <div class="modal-details">
+          <div class="case-block">
+            <div class="case-item">
+              <span class="case-label">Masalah</span>
+              <p id="modal-problem"></p>
+            </div>
+            <div class="case-item is-solution">
+              <span class="case-label">Solusi</span>
+              <p id="modal-solution"></p>
+            </div>
+            <div class="case-item">
+              <span class="case-label">Hasil &amp; Dampak</span>
+              <p id="modal-impact"></p>
+            </div>
+          </div>
+          <div class="tags" id="modal-tools"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer container">
+    <p>&copy; <span id="year"></span> Sandi Muhamad Iksan. Soreang, Kabupaten Bandung.</p>
+  </footer>
+
+  <dialog id="media-lightbox" class="project-modal media-lightbox" aria-labelledby="lb-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="lb-badge"></span>
+          <h3 id="lb-title"></h3>
+        </div>
+        <div class="modal-head-actions">
+          <button type="button" id="lb-back" class="link-btn" hidden>Tutup Preview</button>
+          <button type="button" id="lb-close" class="link-btn">Tutup</button>
+        </div>
+      </div>
+      <div class="lb-layout" id="lb-layout">
+        <div class="lb-full" id="lb-full" hidden></div>
+        <div class="lb-stage" id="lb-stage"></div>
+      </div>
+      <p class="activity-desc" id="lb-desc"></p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Interactive 3D Roaming Mascot Assistant -->
+  <div class="mascot-panel" id="mascot-panel" role="dialog" aria-label="Asisten Robot 3D Sandi" hidden>
+    <div class="mascot-panel-head">
+      <img src="assets/mascot.webp" alt="" class="mascot-mini" aria-hidden="true">
+      <div>
+        <strong>Asisten Sandi 3D</strong>
+        <small>Navigasi cepat &amp; kontak</small>
+      </div>
+      <button type="button" id="mascot-close" class="icon-btn" aria-label="Tutup asisten">&times;</button>
+    </div>
+    <div class="mascot-actions">
+      <a href="#projects" class="mascot-action-btn">Lihat Proyek Unggulan</a>
+      <a href="#demo-chatbot" class="mascot-action-btn">Tanya Chatbot FAQ</a>
+      <button type="button" class="mascot-action-btn" data-mascot-action="roam">Jalan ke Posisi Baru</button>
+      <button type="button" class="mascot-action-btn" data-mascot-action="cv">Unduh / Cetak CV</button>
+      <button type="button" class="mascot-action-btn" data-mascot-action="email">Salin Email Sandi</button>
+      <a href="https://wa.me/6282125663369?text=Halo%20Sandi%2C%20saya%20butuh%20bantuan%20terkait%20jasa%20Anda." target="_blank" rel="noopener noreferrer" class="mascot-action-btn is-accent">Chat WhatsApp Langsung</a>
+    </div>
+  </div>
+
+  <div class="mascot-dock" id="mascot-dock">
+    <div class="mascot-3d-wrap" id="mascot-3d-wrap">
+      <button type="button" class="mascot-trigger" id="mascot-trigger" aria-expanded="false" aria-controls="mascot-panel" aria-label="Buka asisten robot 3D Sandi (dapat digeser)">
+        <span class="mascot-bubble" id="mascot-bubble" aria-hidden="true">Hai! Aku robot 3D, klik atau geser aku</span>
+        <canvas id="mascot-canvas" class="mascot-canvas" width="130" height="150"></canvas>
+        <span class="mascot-shadow" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script type="module" src="scene3d.js"></script>
+</body>
+</html>
